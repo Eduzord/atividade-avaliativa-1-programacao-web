@@ -54,7 +54,7 @@ public class PlanejamentoAlocacaoController {
         return ResponseEntity.ok(planejamentoAlocacaoService.atualizar(idPlanejamento, planejamentoAlocacaoDtoRequest));
     }
 
-    @DeleteMapping("/apagar/{idPlanejamento")
+    @DeleteMapping("/apagar/{idPlanejamento}")
     @Operation(summary = "Deleta um planejamento de alocação no sistema pelo id.")
     public ResponseEntity<PlanejamentoAlocacaoDtoResponse> apagar(@PathVariable("idPlanejamento")Integer idPlanejamento){
         planejamentoAlocacaoService.apagar(idPlanejamento);

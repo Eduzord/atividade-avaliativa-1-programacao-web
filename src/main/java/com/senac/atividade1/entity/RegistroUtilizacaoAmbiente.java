@@ -32,12 +32,12 @@ public class RegistroUtilizacaoAmbiente {
     private PlanejamentoAlocacao planejamento_alocacao;
 
     @ManyToOne
-    @JoinColumn(name = "usuario_id", nullable = false)
+    @JoinColumn(name = "usuario_id_retirada", nullable = false)
     @JsonIgnore
     private Usuario usuario;
 
     @ManyToOne
-    @JoinColumn(name = "usuario_id")
+    @JoinColumn(name = "usuario_id_devolucao")
     @JsonIgnore
     private Usuario usuarioIdDevolucao;
 
