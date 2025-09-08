@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "planejamento_alocacao")
@@ -30,6 +31,9 @@ public class PlanejamentoAlocacao {
     @Column(name = "planejamento_alocacao_status")
     private int status;
 
+    @OneToMany(mappedBy = "planejamento_alocacao")
+    private List<RegistroUtilizacaoAmbiente> registroUtilizacaoAmbientes;
+
     @ManyToOne
     @JoinColumn(name = "ambiente_id")
     @JsonIgnore
@@ -43,7 +47,7 @@ public class PlanejamentoAlocacao {
     @ManyToOne
     @JoinColumn(name = "reserva_alocacao_id")
     @JsonIgnore
-    private ReservaAlocacao reservaAlocacao;
+    private ReservaAlocacao reserva_alocacao;
 
     public int getId() {
         return id;
@@ -109,11 +113,19 @@ public class PlanejamentoAlocacao {
         this.usuario = usuario;
     }
 
-    public ReservaAlocacao getReservaAlocacao() {
-        return reservaAlocacao;
+    public ReservaAlocacao getReserva_alocacao() {
+        return reserva_alocacao;
     }
 
-    public void setReservaAlocacao(ReservaAlocacao reservaAlocacao) {
-        this.reservaAlocacao = reservaAlocacao;
+    public void setReserva_alocacao(ReservaAlocacao reserva_alocacao) {
+        this.reserva_alocacao = reserva_alocacao;
+    }
+
+    public List<RegistroUtilizacaoAmbiente> getRegistroUtilizacaoAmbientes() {
+        return registroUtilizacaoAmbientes;
+    }
+
+    public void setRegistroUtilizacaoAmbientes(List<RegistroUtilizacaoAmbiente> registroUtilizacaoAmbientes) {
+        this.registroUtilizacaoAmbientes = registroUtilizacaoAmbientes;
     }
 }

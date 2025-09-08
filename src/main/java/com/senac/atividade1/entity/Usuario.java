@@ -30,13 +30,13 @@ public class Usuario {
     @Column(name="usuario_log_data_criacao")
     private LocalDateTime dataCriacao;
 
-    @ManyToOne
-    @JoinColumn(name = "usuario_id")
-    @JsonIgnore
-    private Usuario usuario;
-
-    @OneToMany(mappedBy = "usuario")
-    private List<Usuario> usuarioResponsavel;
+//    @ManyToOne
+//    @JoinColumn(name = "usuario_lod_responsavel_id")
+//    @JsonIgnore
+//    private Usuario usuario;
+//
+//    @OneToMany(mappedBy = "usuario")
+//    private List<Usuario> usuarioResponsavel;
 
     @OneToMany(mappedBy = "usuario")
     private List<ReservaAlocacao> reservas;
@@ -95,21 +95,21 @@ public class Usuario {
         this.dataCriacao = dataCriacao;
     }
 
-    public Usuario getUsuario() {
-        return usuario;
-    }
-
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
-    }
-
-    public List<Usuario> getUsuarioResponsavel() {
-        return usuarioResponsavel;
-    }
-
-    public void setUsuarioResponsavel(List<Usuario> usuarioResponsavel) {
-        this.usuarioResponsavel = usuarioResponsavel;
-    }
+//    public Usuario getUsuario() {
+//        return usuario;
+//    }
+//
+//    public void setUsuario(Usuario usuario) {
+//        this.usuario = usuario;
+//    }
+//
+//    public List<Usuario> getUsuarioResponsavel() {
+//        return usuarioResponsavel;
+//    }
+//
+//    public void setUsuarioResponsavel(List<Usuario> usuarioResponsavel) {
+//        this.usuarioResponsavel = usuarioResponsavel;
+//    }
 
     public List<ReservaAlocacao> getReservas() {
         return reservas;
